@@ -1,0 +1,76 @@
+/* Базовые стили HTML: box model, типографика, фокус. Классов компонентов здесь нет */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: var(--space-3);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  line-height: 1.2;
+}
+
+h2 {
+  margin: var(--space-4) 0 var(--space-3);
+  font-size: var(--font-size-lg);
+  font-weight: normal;
+  color: var(--color-text-muted);
+}
+
+h3 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-base);
+  color: var(--color-primary-soft);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+label,
+legend {
+  color: var(--color-text-muted);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+legend {
+  padding: 0;
+}
+
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.8;
+}
+
+/* Видимый фокус с клавиатуры для всех интерактивных элементов */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}

@@ -1,0 +1,72 @@
+/* Адаптация макета. Подход «сначала узкий экран»: базовые правила рассчитаны на телефон (375 px),
+   блоки ниже добавляются по мере роста ширины */
+
+@media (min-width: 600px) {
+  .grid-catalog,
+  .grid-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .line-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .container {
+    padding: var(--space-5);
+  }
+
+  .grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-catalog {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    padding: var(--space-6);
+  }
+
+  .grid-catalog {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Узкий экран: статус пользователя занимает отдельную строку навигации */
+@media (max-width: 599px) {
+  .nav-status {
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .form-field .form-control {
+    max-width: none;
+  }
+
+  .form-inline {
+    flex-wrap: wrap;
+  }
+}
+
+/* Пользователи, отключившие анимации в системе, не видят плавных переходов */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,364 @@
+/* Общие компоненты: кнопки, навигация, формы, карточки, значки, сообщения, таблицы.
+   Один компонент описывается один раз, различия задают модификаторы (-primary, -danger, -sm и т.д.) */
+
+/* ===== Кнопки ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-md);
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-secondary {
+  color: var(--color-primary-soft);
+  background: transparent;
+  border-color: var(--color-primary);
+}
+
+.btn-primary,
+.btn.active {
+  color: var(--color-on-primary);
+  background: var(--color-primary-strong);
+  border-color: var(--color-primary);
+}
+
+.btn-danger {
+  color: var(--color-danger);
+  background: transparent;
+  border-color: var(--color-danger);
+}
+
+.btn:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-danger:hover {
+  background: var(--color-danger-bg);
+  box-shadow: var(--shadow-glow-danger);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-sm {
+  min-height: 32px;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+/* ===== Навигация: текущий раздел, счётчик корзины в тексте кнопки, статус пользователя ===== */
+.nav-link {
+  white-space: nowrap;
+}
+
+.nav-status {
+  max-width: 100%;
+  margin-left: auto;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+/* ===== Формы ===== */
+.form-control {
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  background: var(--color-field);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.form-control:focus-visible {
+  border-color: var(--color-primary);
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.form-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-control-narrow {
+  width: 7rem;
+}
+
+.form-control-xs {
+  width: 5rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+}
+
+.form-field .form-control {
+  width: 100%;
+  max-width: 420px;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.form-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.form-inline-grow {
+  flex: 1 1 14rem;
+}
+
+.form-inline-grow .form-control {
+  flex: 1;
+  min-width: 0;
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-right: var(--space-4);
+  color: var(--color-text);
+}
+
+/* ===== Карточки ===== */
+.card {
+  padding: var(--space-4);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.card-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+}
+
+.card-meta {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+/* ===== Значки состояния: смысл передаётся текстом, цвет только усиливает ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-3);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  color: var(--color-primary-soft);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+}
+
+.badge-success {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.badge-warning {
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.badge-archive {
+  color: var(--color-text-muted);
+  border-style: dashed;
+}
+
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ===== Сообщения об успехе и ошибке: слово в начале + цвет + линия слева ===== */
+.status {
+  min-height: 1.4em;
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-sm);
+}
+
+.status-error,
+.status-success {
+  padding-left: var(--space-2);
+  border-left: 3px solid currentColor;
+}
+
+.status-error {
+  color: var(--color-danger);
+}
+
+.status-success {
+  color: var(--color-success);
+}
+
+.status-error::before {
+  content: "Ошибка: ";
+  font-weight: bold;
+}
+
+.status-success::before {
+  content: "Готово: ";
+  font-weight: bold;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  text-align: center;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+/* ===== Таблицы: широкая таблица прокручивается внутри своей обёртки ===== */
+.table-wrap {
+  margin-bottom: var(--space-3);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-border);
+  /* слова не режутся посреди, широкая таблица прокручивается внутри обёртки */
+  overflow-wrap: normal;
+}
+
+/* Столбец с пользовательским текстом: длинное название переносится по символам внутри ограниченной ширины */
+.table .cell-wrap {
+  min-width: 7rem;
+  max-width: 18rem;
+  overflow-wrap: anywhere;
+}
+
+.table th {
+  font-weight: normal;
+  color: var(--color-primary-soft);
+}
+
+.table .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Кнопки действий в строке таблицы не переносятся: широкая таблица прокручивается внутри обёртки */
+.table .cell-actions {
+  white-space: nowrap;
+}
+
+.table-row-archived td {
+  color: var(--color-text-muted);
+}
+
+/* ===== Показатели: строки «название — значение» и карточки со значением ===== */
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stat-label {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.stat-value {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+}
+
+/* В строке «название — значение» оба текста обычного размера */
+.stat-row .stat-label,
+.stat-row .stat-value {
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+.stat-row .stat-value {
+  color: var(--color-text);
+}
+
+/* ===== Строка позиции (корзина и оформление заказа) ===== */
+.line-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.line-item-main {
+  min-width: 0;
+}
+
+.line-item-title {
+  font-weight: bold;
+}
+
+.line-item-cost {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.line-item-meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

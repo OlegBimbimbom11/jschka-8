@@ -1,0 +1,121 @@
+/* Особенности отдельных экранов. Общие правила уже заданы в components.css */
+
+.version {
+  font-size: var(--font-size-sm);
+  color: var(--color-primary-soft);
+  vertical-align: middle;
+}
+
+/* ===== Каталог ===== */
+.catalog-counter {
+  font-weight: bold;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card .card-title {
+  font-size: var(--font-size-lg);
+}
+
+.product-card .card-price {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  color: var(--color-primary-soft);
+}
+
+/* ===== Корзина и оформление ===== */
+.cart-summary,
+.checkout-total {
+  font-weight: bold;
+}
+
+.line-item-archived .line-item-title {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+/* ===== Личный кабинет ===== */
+.auth-card {
+  padding-bottom: var(--space-2);
+}
+
+/* ===== Банк ===== */
+.bank-balance {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+}
+
+.bank-form {
+  margin-top: var(--space-4);
+}
+
+/* ===== Заказы (история покупателя и админ-список) ===== */
+.order-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.order-card + .order-card {
+  margin-top: var(--space-3);
+}
+
+.order-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.order-head .card-title {
+  margin: 0;
+}
+
+.order-items {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.order-line {
+  margin: 0;
+}
+
+.stage-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.stage-row .form-control {
+  flex: 1 1 9rem;
+  max-width: 14rem;
+}
+
+/* ===== Администратор ===== */
+.category-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.category-name {
+  flex: 1 1 12rem;
+}
+
+.rank-list {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.rank-list li {
+  padding: var(--space-1) 0;
+}

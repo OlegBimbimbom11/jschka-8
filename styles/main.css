@@ -1,0 +1,8 @@
+/* Точка входа стилей: только подключения, порядок важен (от общего к частному) */
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";
+@import "./pages.css";
+@import "./responsive.css";
+@import "./utilities.css";
